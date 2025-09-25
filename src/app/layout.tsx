@@ -20,14 +20,17 @@ export default function RootLayout({
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
         <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet" />
       </head>
-      <body className="font-body antialiased bg-gradient-to-br from-cyan-100 to-blue-200 dark:from-slate-900 dark:to-blue-950">
-        <FirebaseClientProvider>
-          {children}
-        </FirebaseClientProvider>
-        <Toaster />
-        <footer className="text-center p-4 text-xs text-slate-600 dark:text-slate-400">
-          © {new Date().getFullYear()} SCAPLET. All rights reserved.
-        </footer>
+      <body className="font-body antialiased bg-slate-50 dark:bg-slate-900">
+        <div className="absolute top-0 left-0 w-full h-full bg-gradient-to-br from-blue-100 via-transparent to-blue-200 dark:from-blue-950/50 dark:via-transparent dark:to-slate-900"></div>
+        <div className="relative z-10">
+          <FirebaseClientProvider>
+            {children}
+          </FirebaseClientProvider>
+          <Toaster />
+          <footer className="text-center p-4 text-xs text-slate-600 dark:text-slate-400">
+            © 2025 SCAPLET. All rights reserved.
+          </footer>
+        </div>
       </body>
     </html>
   );
