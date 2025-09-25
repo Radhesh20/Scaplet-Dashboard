@@ -6,7 +6,7 @@ export const Logo = ({ className }: { className?: string }) => {
     <div className={cn("flex items-center gap-x-2 text-primary", className)}>
       <KeyRound className="h-8 w-8" />
       <span className="text-3xl font-bold font-headline">
-        AccessKey
+        Scaplet-Dashboard
       </span>
     </div>
   );

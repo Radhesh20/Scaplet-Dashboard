@@ -14,15 +14,14 @@ export const RegisterSchema = z
     name: z.string().min(2, {
       message: "Name must be at least 2 characters",
     }),
-    gender: z.enum(["male", "female", "other"], {
-      required_error: "Please select a gender",
-    }),
     mobileNumber: z.string().min(10, {
       message: "Mobile number must be at least 10 digits",
     }),
     email: z.string().email({
       message: "A valid email is required",
     }),
+    accessLevel: z.enum(["admin", "executive"]),
+    secretKey: z.string().min(1, { message: "Secret key is required" }),
     password: z.string().min(8, {
       message: "Password must be at least 8 characters",
     }),

@@ -6,6 +6,7 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import * as z from "zod";
 import { LoginSchema } from "@/lib/schemas";
 import { login } from "@/lib/actions";
+import { Eye, EyeOff, Loader2 } from "lucide-react";
 
 import {
   Form,
@@ -19,12 +20,14 @@ import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import { useToast } from "@/hooks/use-toast";
 import { FormSuccess } from "./form-success";
-import { Loader2 } from "lucide-react";
+import { useRouter } from "next/navigation";
 
 export const LoginForm = () => {
   const { toast } = useToast();
   const [isPending, startTransition] = useTransition();
   const [success, setSuccess] = useState<string | undefined>("");
+  const [showPassword, setShowPassword] = useState(false);
+  const router = useRouter();
 
   const form = useForm<z.infer<typeof LoginSchema>>({
     resolver: zodResolver(LoginSchema),
@@ -47,6 +50,11 @@ export const LoginForm = () => {
         }
         if (data.success) {
           setSuccess(data.success);
+          toast({
+            title: "Login Successful",
+            description: "Redirecting to dashboard...",
+          });
+          router.push('/dashboard');
         }
       });
     });
@@ -81,7 +89,28 @@ export const LoginForm = () => {
               <FormItem>
                 <FormLabel>Password</FormLabel>
                 <FormControl>
-                  <Input {...field} disabled={isPending} placeholder="********" type="password" />
+                  <div className="relative">
+                    <Input
+                      {...field}
+                      disabled={isPending}
+                      placeholder="********"
+                      type={showPassword ? "text" : "password"}
+                    />
+                    <Button
+                      type="button"
+                      variant="ghost"
+                      size="icon"
+                      className="absolute right-0 top-0 h-full px-3 py-2 hover:bg-transparent"
+                      onClick={() => setShowPassword(!showPassword)}
+                    >
+                      {showPassword ? (
+                        <EyeOff className="h-4 w-4" />
+                      ) : (
+                        <Eye className="h-4 w-4" />
+                      )}
+                      <span className="sr-only">{showPassword ? 'Hide password' : 'Show password'}</span>
+                    </Button>
+                  </div>
                 </FormControl>
                 <FormMessage />
               </FormItem>
