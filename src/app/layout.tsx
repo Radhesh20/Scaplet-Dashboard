@@ -2,6 +2,7 @@ import type {Metadata} from 'next';
 import './globals.css';
 import { Toaster } from '@/components/ui/toaster';
 import { FirebaseClientProvider } from '@/firebase';
+import { Bubbles } from '@/components/bubbles';
 
 export const metadata: Metadata = {
   title: 'Scaplet-Dashboard',
@@ -21,7 +22,9 @@ export default function RootLayout({
         <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet" />
       </head>
       <body className="font-body antialiased">
-        <div className="absolute top-0 left-0 w-full h-full animated-gradient"></div>
+        <div className="animated-bubbles">
+          <Bubbles />
+        </div>
         <div className="relative z-10 flex flex-col min-h-screen">
           <FirebaseClientProvider>
             <main className="flex-grow">

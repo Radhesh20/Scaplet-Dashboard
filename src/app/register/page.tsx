@@ -14,7 +14,7 @@ import { Button } from "@/components/ui/button";
 export default function RegisterPage() {
   return (
     <div className="flex min-h-screen items-center justify-center p-4">
-      <Card className="w-full max-w-md shadow-2xl glassmorphic">
+      <Card className="w-full max-w-lg shadow-2xl glassmorphic">
         <CardHeader className="space-y-1 text-center">
           <div className="flex justify-center pb-4">
             <Logo />

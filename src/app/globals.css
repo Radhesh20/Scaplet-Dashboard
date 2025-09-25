@@ -9,39 +9,39 @@ body {
 
 @layer base {
   :root {
-    --background: 210 40% 98%;
-    --foreground: 224 71% 4%;
-    --card: 210 40% 98%;
-    --card-foreground: 224 71% 4%;
-    --popover: 210 40% 98%;
-    --popover-foreground: 224 71% 4%;
-    --primary: 180 80% 40%;
+    --background: 220 10% 95%;
+    --foreground: 220 15% 10%;
+    --card: 220 10% 95%;
+    --card-foreground: 220 15% 10%;
+    --popover: 220 10% 95%;
+    --popover-foreground: 220 15% 10%;
+    --primary: 220 90% 60%;
     --primary-foreground: 210 40% 98%;
-    --secondary: 210 40% 96.1%;
-    --secondary-foreground: 222.2 47.4% 11.2%;
-    --muted: 210 40% 96.1%;
-    --muted-foreground: 215.4 16.3% 46.9%;
-    --accent: 180 70% 50%;
+    --secondary: 220 15% 90%;
+    --secondary-foreground: 220 15% 10%;
+    --muted: 220 15% 90%;
+    --muted-foreground: 220 10% 45%;
+    --accent: 220 80% 65%;
     --accent-foreground: 210 40% 98%;
     --destructive: 0 84.2% 60.2%;
     --destructive-foreground: 210 40% 98%;
-    --border: 214.3 31.8% 91.4%;
-    --input: 214.3 31.8% 91.4%;
-    --ring: 180 80% 40%;
+    --border: 220 15% 85%;
+    --input: 220 15% 85%;
+    --ring: 220 90% 60%;
     --radius: 0.5rem;
-    --chart-1: 180 80% 40%;
-    --chart-2: 190 75% 45%;
-    --chart-3: 200 70% 50%;
-    --chart-4: 210 65% 55%;
-    --chart-5: 220 60% 60%;
-    --sidebar-background: 210 40% 98%;
-    --sidebar-foreground: 224 71% 4%;
-    --sidebar-primary: 180 80% 40%;
+    --chart-1: 220 80% 55%;
+    --chart-2: 220 75% 60%;
+    --chart-3: 220 70% 65%;
+    --chart-4: 220 65% 70%;
+    --chart-5: 220 60% 75%;
+    --sidebar-background: 220 10% 95%;
+    --sidebar-foreground: 220 15% 10%;
+    --sidebar-primary: 220 90% 60%;
     --sidebar-primary-foreground: 210 40% 98%;
-    --sidebar-accent: 210 40% 96.1%;
-    --sidebar-accent-foreground: 222.2 47.4% 11.2%;
-    --sidebar-border: 214.3 31.8% 91.4%;
-    --sidebar-ring: 180 80% 40%;
+    --sidebar-accent: 220 15% 90%;
+    --sidebar-accent-foreground: 220 15% 10%;
+    --sidebar-border: 220 15% 85%;
+    --sidebar-ring: 220 90% 60%;
   }
 
   .dark {
@@ -51,32 +51,32 @@ body {
     --card-foreground: 210 40% 98%;
     --popover: 220 20% 5%;
     --popover-foreground: 210 40% 98%;
-    --primary: 180 80% 50%;
+    --primary: 220 90% 60%;
     --primary-foreground: 210 40% 98%;
     --secondary: 217.2 32.6% 17.5%;
     --secondary-foreground: 210 40% 98%;
     --muted: 217.2 32.6% 17.5%;
     --muted-foreground: 215 20.2% 65.1%;
-    --accent: 180 70% 60%;
+    --accent: 220 80% 65%;
     --accent-foreground: 210 40% 98%;
     --destructive: 0 62.8% 30.6%;
     --destructive-foreground: 210 40% 98%;
     --border: 217.2 32.6% 17.5%;
     --input: 217.2 32.6% 17.5%;
-    --ring: 180 80% 50%;
-    --chart-1: 180 80% 50%;
-    --chart-2: 190 75% 55%;
-    --chart-3: 200 70% 60%;
-    --chart-4: 210 65% 65%;
-    --chart-5: 220 60% 70%;
+    --ring: 220 80% 50%;
+    --chart-1: 220 80% 55%;
+    --chart-2: 220 75% 60%;
+    --chart-3: 220 70% 65%;
+    --chart-4: 220 65% 70%;
+    --chart-5: 220 60% 75%;
     --sidebar-background: 220 20% 5%;
     --sidebar-foreground: 210 40% 98%;
-    --sidebar-primary: 180 80% 50%;
+    --sidebar-primary: 220 90% 60%;
     --sidebar-primary-foreground: 210 40% 98%;
     --sidebar-accent: 217.2 32.6% 17.5%;
     --sidebar-accent-foreground: 210 40% 98%;
     --sidebar-border: 217.2 32.6% 17.5%;
-    --sidebar-ring: 180 80% 50%;
+    --sidebar-ring: 220 80% 50%;
   }
 }
 
@@ -89,41 +89,57 @@ body {
   }
 }
 
-@keyframes gradient-animation {
+@keyframes bubble-float {
   0% {
-    background-position: 0% 50%;
-  }
-  50% {
-    background-position: 100% 50%;
+    transform: translateY(0) scale(1);
+    opacity: 0.7;
   }
   100% {
-    background-position: 0% 50%;
+    transform: translateY(-120vh) scale(1.2);
+    opacity: 0;
   }
 }
 
-.animated-gradient {
-  background: linear-gradient(
-    -45deg,
-    hsl(180, 65%, 85%),
-    hsl(200, 75%, 88%),
-    hsl(220, 85%, 90%),
-    hsl(180, 65%, 85%)
-  );
-  background-size: 400% 400%;
-  animation: gradient-animation 15s ease infinite;
+.animated-bubbles {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: hsl(220, 15%, 80%);
 }
 
-.dark .animated-gradient {
-  background: linear-gradient(
-    -45deg,
-    hsl(180, 50%, 20%),
-    hsl(200, 45%, 25%),
-    hsl(220, 40%, 20%),
-    hsl(180, 50%, 20%)
-  );
-  background-size: 400% 400%;
-  animation: gradient-animation 15s ease infinite;
+.animated-bubbles::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  z-index: 1;
 }
+
+.bubble {
+  position: absolute;
+  bottom: -50px;
+  background-color: hsla(220, 80%, 95%, 0.3);
+  border-radius: 50%;
+  animation: bubble-float linear infinite;
+  z-index: 0;
+}
+
+
+.dark .animated-bubbles {
+   background: hsl(220, 20%, 15%);
+}
+
+.dark .bubble {
+  background-color: hsla(220, 40%, 30%, 0.3);
+}
+
 
 .glassmorphic {
   background: rgba(255, 255, 255, 0.1);

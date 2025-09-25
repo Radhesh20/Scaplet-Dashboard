@@ -117,40 +117,42 @@ export const RegisterForm = () => {
               </FormItem>
             )}
           />
-          <FormField
-            control={form.control}
-            name="accessLevel"
-            render={({ field }) => (
-              <FormItem>
-                <FormLabel>Access Level</FormLabel>
-                <Select onValueChange={field.onChange} defaultValue={field.value} disabled={isPending}>
+          <div className="flex flex-col md:flex-row gap-4">
+            <FormField
+              control={form.control}
+              name="accessLevel"
+              render={({ field }) => (
+                <FormItem className="flex-1">
+                  <FormLabel>Access Level</FormLabel>
+                  <Select onValueChange={field.onChange} defaultValue={field.value} disabled={isPending}>
+                    <FormControl>
+                      <SelectTrigger>
+                        <SelectValue placeholder="Select an access level" />
+                      </SelectTrigger>
+                    </FormControl>
+                    <SelectContent>
+                      <SelectItem value="admin">Admin</SelectItem>
+                      <SelectItem value="executive">Executive</SelectItem>
+                    </SelectContent>
+                  </Select>
+                  <FormMessage />
+                </FormItem>
+              )}
+            />
+             <FormField
+              control={form.control}
+              name="secretKey"
+              render={({ field }) => (
+                <FormItem className="flex-1">
+                  <FormLabel>Secret Key</FormLabel>
                   <FormControl>
-                    <SelectTrigger>
-                      <SelectValue placeholder="Select an access level" />
-                    </SelectTrigger>
+                    <Input {...field} disabled={isPending} placeholder="Enter secret key" type="password"/>
                   </FormControl>
-                  <SelectContent>
-                    <SelectItem value="admin">Admin</SelectItem>
-                    <SelectItem value="executive">Executive</SelectItem>
-                  </SelectContent>
-                </Select>
-                <FormMessage />
-              </FormItem>
-            )}
-          />
-           <FormField
-            control={form.control}
-            name="secretKey"
-            render={({ field }) => (
-              <FormItem>
-                <FormLabel>Secret Key</FormLabel>
-                <FormControl>
-                  <Input {...field} disabled={isPending} placeholder="Enter secret key" type="password"/>
-                </FormControl>
-                <FormMessage />
-              </FormItem>
-            )}
-          />
+                  <FormMessage />
+                </FormItem>
+              )}
+            />
+          </div>
           <FormField
             control={form.control}
             name="password"
