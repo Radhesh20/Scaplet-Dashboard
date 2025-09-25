@@ -32,7 +32,7 @@ export default function RootLayout({
             </main>
           </FirebaseClientProvider>
           <Toaster />
-          <footer className="text-center p-4 text-xs text-muted-foreground">
+          <footer className="text-center p-4 text-xs text-white">
             @2025 SCAPLET. all rights reserved
           </footer>
         </div>
