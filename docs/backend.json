@@ -1,0 +1,108 @@
+{
+  "entities": {
+    "User": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "User",
+      "type": "object",
+      "description": "Represents a user account within the Scaplet-Dashboard application.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the user."
+        },
+        "name": {
+          "type": "string",
+          "description": "The user's full name."
+        },
+        "email": {
+          "type": "string",
+          "description": "The user's email address.",
+          "format": "email"
+        },
+        "mobileNumber": {
+          "type": "string",
+          "description": "The user's mobile phone number."
+        },
+        "accessLevel": {
+          "type": "string",
+          "description": "The user's access level (admin or executive).",
+          "format": "enum",
+          "items": {
+            "type": "string"
+          }
+        },
+        "passwordHash": {
+          "type": "string",
+          "description": "A secure hash of the user's password.  The actual password is not stored directly."
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "email",
+        "mobileNumber",
+        "accessLevel",
+        "passwordHash"
+      ]
+    }
+  },
+  "auth": {
+    "providers": [
+      "password",
+      "anonymous"
+    ]
+  },
+  "firestore": {
+    "structure": [
+      {
+        "path": "/users/{userId}",
+        "definition": {
+          "entityName": "User",
+          "schema": {
+            "$ref": "#/backend/entities/User"
+          },
+          "description": "Stores user profile data. Includes fields for id, name, email, mobileNumber, accessLevel, and passwordHash.",
+          "params": [
+            {
+              "name": "userId",
+              "description": "Unique identifier for the user, corresponding to the Firebase Auth UID."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/roles_admin/{userId}",
+        "definition": {
+          "entityName": "role_admin",
+          "schema": {
+            "$ref": "#/backend/entities/User"
+          },
+          "description": "Collection used to grant admin roles. The existence of a document with the user's UID grants admin access.  Authorization relies solely on `request.auth.uid`.",
+          "params": [
+            {
+              "name": "userId",
+              "description": "The UID of the user. If a document exists with this ID, the user has admin privileges."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/roles_executive/{userId}",
+        "definition": {
+          "entityName": "role_executive",
+          "schema": {
+            "$ref": "#/backend/entities/User"
+          },
+          "description": "Collection used to grant executive roles. The existence of a document with the user's UID grants executive access. Authorization relies solely on `request.auth.uid`.",
+          "params": [
+            {
+              "name": "userId",
+              "description": "The UID of the user. If a document exists with this ID, the user has executive privileges."
+            }
+          ]
+        }
+      }
+    ],
+    "reasoning": "The Firestore structure is designed to securely store user data, including access level and password information. It ensures Authorization Independence by not relying on hierarchical data access patterns, thus simplifying security rules and enhancing debuggability.  The structure supports secure `list` operations (QAPs) by segregating data based on user IDs, ensuring only authorized users can access their information. A dedicated roles collection allows for scalable role-based access control and eliminates the need to store roles directly within user documents.  The structure enforces invariants by utilizing explicit naming conventions and data types."
+  }
+}
